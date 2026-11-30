@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "ae42f8291b428ab793b3",
+  "position": {
+    "x": 20,
+    "y": 128,
+    "z": 2000,
+    "width": 195,
+    "height": 90,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_daily"
+                    }
+                  },
+                  "Property": "Typical Daily Yield"
+                }
+              },
+              "queryRef": "fact_daily.Typical Daily Yield",
+              "nativeQueryRef": "Typical Daily Yield",
+              "displayName": "Typical day (kWh/kW)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

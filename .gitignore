@@ -1,0 +1,15 @@
+# Environment
+.venv/
+
+# Data (raw is large and never edited; DuckDB file is rebuilt from the notebook)
+data/raw/
+data/solar.duckdb
+data/solar.duckdb.wal
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+notebooks/*.backup.ipynb
+
+# Personal notes (not part of the published project)
+personal/

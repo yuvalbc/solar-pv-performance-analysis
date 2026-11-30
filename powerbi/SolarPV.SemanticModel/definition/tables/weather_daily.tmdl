@@ -1,0 +1,130 @@
+table weather_daily
+	lineageTag: 3ae970c0-6342-2f09-1c60-6ae9ed967c11
+
+	measure 'Rain (mm)' = SUM(weather_daily[rain_mm])
+		formatString: #,0
+		lineageTag: 2138460b-d1d8-bb0c-eb84-8cfa60fb4c75
+
+	measure 'Avg Temperature' = AVERAGE(weather_daily[temp_mean])
+		formatString: 0.0
+		lineageTag: 8334ea0d-3a17-8ca7-7537-501b976411ca
+
+	measure 'Weather Days' = COUNTROWS(weather_daily)
+		formatString: #,0
+		lineageTag: 49effd31-b28e-15df-a0c5-cb326177d42f
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 969ff41d-b275-a6a9-d64d-64c01d61cb77
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column temp_mean
+		dataType: double
+		formatString: 0.00
+		lineageTag: daacf672-7ce4-6236-14cb-326bdf92424b
+		summarizeBy: none
+		sourceColumn: temp_mean
+
+		annotation SummarizationSetBy = User
+
+	column temp_max
+		dataType: double
+		formatString: 0.00
+		lineageTag: af284786-5891-c4e8-1df7-7be8dd48ab08
+		summarizeBy: none
+		sourceColumn: temp_max
+
+		annotation SummarizationSetBy = User
+
+	column rain_mm
+		dataType: double
+		formatString: 0.00
+		lineageTag: f81242c9-4a15-187a-e7e4-03b71718ef33
+		summarizeBy: none
+		sourceColumn: rain_mm
+
+		annotation SummarizationSetBy = User
+
+	column irradiation_kwh_m2
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0dd7b22f-2310-8cd8-06fd-46b2df0e3a78
+		summarizeBy: none
+		sourceColumn: irradiation_kwh_m2
+
+		annotation SummarizationSetBy = User
+
+	column minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: b45c21bf-6966-377c-e708-08d982c58c6c
+		summarizeBy: none
+		sourceColumn: minutes
+
+		annotation SummarizationSetBy = User
+
+	column is_valid
+		dataType: boolean
+		lineageTag: 46166997-fedd-2918-7511-d814308e27b6
+		summarizeBy: none
+		sourceColumn: is_valid
+
+		annotation SummarizationSetBy = User
+
+	column rain_band
+		dataType: string
+		lineageTag: d496d451-09ac-8100-31f8-092f815bc6b4
+		summarizeBy: none
+		sourceColumn: rain_band
+		sortByColumn: rain_order
+
+		annotation SummarizationSetBy = User
+
+	column temp_band
+		dataType: string
+		lineageTag: dddfdf2e-413e-f1b9-9b4c-0cb2d5c1fe39
+		summarizeBy: none
+		sourceColumn: temp_band
+		sortByColumn: temp_order
+
+		annotation SummarizationSetBy = User
+
+	column rain_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 281c8bf5-aca2-735a-aecb-1e567dc2416d
+		summarizeBy: none
+		sourceColumn: rain_order
+
+		annotation SummarizationSetBy = User
+
+	column temp_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c5cd42a0-ecfa-ee13-1a59-ccfad8853235
+		summarizeBy: none
+		sourceColumn: temp_order
+
+		annotation SummarizationSetBy = User
+
+	partition weather_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "weather_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"rain_band", "temp_band"}),
+				    Types = Table.TransformColumnTypes(Nulls, {{"date", type date}, {"temp_mean", type number}, {"temp_max", type number}, {"rain_mm", type number}, {"irradiation_kwh_m2", type number}, {"minutes", Int64.Type}, {"is_valid", type logical}, {"rain_band", type text}, {"temp_band", type text}, {"rain_order", Int64.Type}, {"temp_order", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

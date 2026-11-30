@@ -1,0 +1,215 @@
+table fact_daily
+	lineageTag: 48823cc9-35f8-c735-6787-95a0ddf4cd2b
+
+	measure 'Total Energy (MWh)' = DIVIDE(SUM(fact_daily[energy_kwh]), 1000)
+		formatString: #,0
+		lineageTag: f57a85a4-2d5b-eb43-0e75-231de7c291a5
+
+	measure Stations = DISTINCTCOUNT(fact_daily[station])
+		formatString: 0
+		lineageTag: fbf24e77-2007-48f9-86e7-b8579a4b23ee
+
+	measure 'Installed Capacity (kW)' = SUMX(VALUES(fact_daily[station]), CALCULATE(MAX(fact_daily[capacity_kw])))
+		formatString: #,0
+		lineageTag: 9738b776-37e2-3697-0472-38c5c1e8d1c1
+
+	measure 'Specific Yield' =
+			DIVIDE(
+				CALCULATE(SUM(fact_daily[energy_kwh]), fact_daily[kpi_day] = TRUE()),
+				CALCULATE(SUM(fact_daily[capacity_kw]), fact_daily[kpi_day] = TRUE())
+			)
+		formatString: 0.00
+		lineageTag: fb913603-e63a-43a3-b982-3d141a8598b6
+
+	measure RPI =
+			DIVIDE(
+				CALCULATE(SUM(fact_daily[energy_kwh]), fact_daily[kpi_day] = TRUE()),
+				CALCULATE(SUM(fact_daily[expected_kwh]), fact_daily[kpi_day] = TRUE())
+			)
+		formatString: 0.00
+		lineageTag: 0872eef0-873b-4dd0-78b9-d446251fefaf
+
+	measure Availability = DIVIDE(CALCULATE(COUNTROWS(fact_daily), fact_daily[status] = "ok"), COUNTROWS(fact_daily))
+		formatString: 0.0%
+		lineageTag: 5ec1b04e-931b-455e-6b70-6eed6c77307f
+
+	measure 'Data Coverage' = DIVIDE(CALCULATE(COUNTROWS(fact_daily), fact_daily[is_valid] = TRUE()), COUNTROWS(fact_daily))
+		formatString: 0.0%
+		lineageTag: c8a723b5-5bd9-c0a9-4f98-95983e768ff2
+
+	measure 'Down Days' = CALCULATE(COUNTROWS(fact_daily), fact_daily[status] = "down") + 0
+		formatString: #,0
+		lineageTag: 77bbc50b-17e3-65f5-7930-8d23257855e7
+
+	measure 'No Data Days' = CALCULATE(COUNTROWS(fact_daily), fact_daily[status] = "no_data") + 0
+		formatString: #,0
+		lineageTag: b628cca9-8805-5c47-f501-7b187227372b
+
+	measure 'Lost Energy (MWh)' = DIVIDE(SUM(fact_daily[lost_kwh]), 1000)
+		formatString: #,0.0
+		lineageTag: 06289988-a461-0c15-fe06-e7720b1a4d83
+
+	measure 'Gap to Typical (MWh)' =
+			DIVIDE(
+				SUMX(
+					VALUES(fact_daily[station]),
+					VAR actual = CALCULATE(SUM(fact_daily[energy_kwh]), fact_daily[kpi_day] = TRUE())
+					VAR expected = CALCULATE(SUM(fact_daily[expected_kwh]), fact_daily[kpi_day] = TRUE())
+					RETURN MAX(expected - actual, 0)
+				),
+				1000
+			)
+		formatString: #,0.0
+		lineageTag: 08d1230c-2499-525d-4881-9bc87bffc41b
+
+	measure 'Typical Daily Yield' = AVERAGEX(VALUES(dim_date[date]), CALCULATE(MAX(fact_daily[fleet_median_sy])))
+		formatString: 0.00
+		lineageTag: c34699d0-e8cd-7d1d-2aa0-790f9ec1b650
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: faccf2e9-8af7-1898-0674-3d4c6a5ed4d7
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column station
+		dataType: string
+		lineageTag: c089ea28-c5d8-531f-30e1-e5f38af516de
+		summarizeBy: none
+		sourceColumn: station
+
+		annotation SummarizationSetBy = User
+
+	column has_optimizer
+		dataType: boolean
+		isHidden
+		lineageTag: 57aeed73-bea3-f519-2594-6e4c9fbe7e36
+		summarizeBy: none
+		sourceColumn: has_optimizer
+
+		annotation SummarizationSetBy = User
+
+	column capacity_kw
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 50b3f406-9f09-de47-9af2-f60d0ac1e58e
+		summarizeBy: none
+		sourceColumn: capacity_kw
+
+		annotation SummarizationSetBy = User
+
+	column energy_kwh
+		dataType: double
+		formatString: 0.00
+		lineageTag: 00ccf0a0-bcd7-4907-de37-2424bd60133e
+		summarizeBy: none
+		sourceColumn: energy_kwh
+
+		annotation SummarizationSetBy = User
+
+	column count
+		dataType: int64
+		formatString: 0
+		lineageTag: ebc840d0-eaf1-5208-987e-22a24db20f3f
+		summarizeBy: none
+		sourceColumn: count
+
+		annotation SummarizationSetBy = User
+
+	column is_valid
+		dataType: boolean
+		lineageTag: f721bca8-856a-ede4-f0e7-35d0f56ab08e
+		summarizeBy: none
+		sourceColumn: is_valid
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: string
+		lineageTag: 6d4b2d75-4cb8-314c-ccb9-7fb58b7aceaf
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column kpi_day
+		dataType: boolean
+		lineageTag: 60e67342-dadf-6660-8ca6-c1f9596ccae7
+		summarizeBy: none
+		sourceColumn: kpi_day
+
+		annotation SummarizationSetBy = User
+
+	column daily_specific_yield
+		dataType: double
+		formatString: 0.00
+		lineageTag: b247130f-b5fd-64b3-1753-b5abc1fa0348
+		summarizeBy: none
+		sourceColumn: specific_yield
+
+		annotation SummarizationSetBy = User
+
+	column fleet_median_sy
+		dataType: double
+		formatString: 0.00
+		lineageTag: c490d694-a2f7-f899-896b-c95760e92762
+		summarizeBy: none
+		sourceColumn: fleet_median_sy
+
+		annotation SummarizationSetBy = User
+
+	column stations_valid
+		dataType: int64
+		formatString: 0
+		lineageTag: 6166dd85-e960-2db3-92ee-7cf333000162
+		summarizeBy: none
+		sourceColumn: stations_valid
+
+		annotation SummarizationSetBy = User
+
+	column daily_rpi
+		dataType: double
+		formatString: 0.00
+		lineageTag: 34581744-5c8a-8b0c-46cd-a7bb1387bcbb
+		summarizeBy: none
+		sourceColumn: rpi
+
+		annotation SummarizationSetBy = User
+
+	column expected_kwh
+		dataType: double
+		formatString: 0.00
+		lineageTag: 83907432-1618-fc1f-45f4-f748894b983e
+		summarizeBy: none
+		sourceColumn: expected_kwh
+
+		annotation SummarizationSetBy = User
+
+	column lost_kwh
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5c52b57c-8582-dfa2-3f15-d05f790b6d32
+		summarizeBy: none
+		sourceColumn: lost_kwh
+
+		annotation SummarizationSetBy = User
+
+	partition fact_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"station", "status"}),
+				    Types = Table.TransformColumnTypes(Nulls, {{"date", type date}, {"station", type text}, {"has_optimizer", type logical}, {"capacity_kw", type number}, {"energy_kwh", type number}, {"count", Int64.Type}, {"is_valid", type logical}, {"status", type text}, {"kpi_day", type logical}, {"specific_yield", type number}, {"fleet_median_sy", type number}, {"stations_valid", Int64.Type}, {"rpi", type number}, {"expected_kwh", type number}, {"lost_kwh", type number}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

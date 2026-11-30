@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "7acbc0a03f938a32afa0",
+  "position": {
+    "x": 408,
+    "y": 128,
+    "z": 5000,
+    "width": 182,
+    "height": 90,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_daily"
+                    }
+                  },
+                  "Property": "Down Days"
+                }
+              },
+              "queryRef": "fact_daily.Down Days",
+              "nativeQueryRef": "Down Days",
+              "displayName": "Down days"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

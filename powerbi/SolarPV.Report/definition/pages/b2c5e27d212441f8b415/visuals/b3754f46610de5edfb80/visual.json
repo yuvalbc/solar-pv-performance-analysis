@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "b3754f46610de5edfb80",
+  "position": {
+    "x": 641,
+    "y": 128,
+    "z": 6000,
+    "width": 195,
+    "height": 90,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_daily"
+                    }
+                  },
+                  "Property": "Specific Yield"
+                }
+              },
+              "queryRef": "fact_daily.Specific Yield",
+              "nativeQueryRef": "Specific Yield",
+              "displayName": "Specific yield (kWh/kW/day)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

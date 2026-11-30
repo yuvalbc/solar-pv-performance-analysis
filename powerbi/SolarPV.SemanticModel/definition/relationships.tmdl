@@ -1,0 +1,23 @@
+relationship c8c1d6cd-2fad-b39f-28b7-d73d59ca9221
+	fromColumn: fact_daily.date
+	toColumn: dim_date.date
+
+relationship 020e3128-deaf-1306-4417-449b04682495
+	fromColumn: fact_daily.station
+	toColumn: dim_station.station
+
+relationship e08d22cd-2e4b-927c-b903-1f40fd412ff0
+	crossFilteringBehavior: bothDirections
+	fromColumn: weather_daily.date
+	toColumn: dim_date.date
+
+relationship 5b1dffdc-ebe1-41ce-9000-59b5221bb236
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.date
+	toColumn: LocalDateTable_6ca7d8b7-b0b4-4e4e-a2dc-3dcc805b17c3.Date
+
+relationship 912d0879-b0db-48c4-a02a-431809fcdc02
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_station.connection_date
+	toColumn: LocalDateTable_39641ab3-ba8a-4e74-9f59-d980ee1cbde4.Date
+

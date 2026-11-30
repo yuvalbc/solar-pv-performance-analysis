@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "e67c83885a493296dc6c",
+  "position": {
+    "x": 641,
+    "y": 128,
+    "z": 5000,
+    "width": 195,
+    "height": 90,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "weather_daily"
+                    }
+                  },
+                  "Property": "Weather Days"
+                }
+              },
+              "queryRef": "weather_daily.Weather Days",
+              "nativeQueryRef": "Weather Days",
+              "displayName": "Days"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

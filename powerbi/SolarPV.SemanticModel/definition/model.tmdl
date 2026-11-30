@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dim_date","dim_station","fact_daily","weather_daily","DataFolder"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_date
+ref table dim_station
+ref table fact_daily
+ref table weather_daily
+ref table DateTableTemplate_c2795ed3-20d0-4441-b0a8-f96f53b94a1a
+ref table LocalDateTable_6ca7d8b7-b0b4-4e4e-a2dc-3dcc805b17c3
+ref table LocalDateTable_39641ab3-ba8a-4e74-9f59-d980ee1cbde4
+
+ref cultureInfo en-US
+

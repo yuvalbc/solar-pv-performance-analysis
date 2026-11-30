@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.17941566988623,
+            "y": 226.76878482937772
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "a1b05e32-e1be-4002-3872-b057bfde3400",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902.57687716577993,
+            "y": -50
+          },
+          "nodeIndex": "dim_station",
+          "nodeLineageTag": "81f7bfcc-4194-2394-9e39-f4d531b881ee",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.37645520037063,
+            "y": 64.87123430716656
+          },
+          "nodeIndex": "fact_daily",
+          "nodeLineageTag": "48823cc9-35f8-c735-6787-95a0ddf4cd2b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 358.08709676542662
+          },
+          "nodeIndex": "weather_daily",
+          "nodeLineageTag": "3ae970c0-6342-2f09-1c60-6ae9ed967c11",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

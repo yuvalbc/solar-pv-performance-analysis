@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "9eff31575866f3b00b08",
+  "position": {
+    "x": 214,
+    "y": 128,
+    "z": 4000,
+    "width": 182,
+    "height": 90,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_daily"
+                    }
+                  },
+                  "Property": "Data Coverage"
+                }
+              },
+              "queryRef": "fact_daily.Data Coverage",
+              "nativeQueryRef": "Data Coverage",
+              "displayName": "Data coverage"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+table dim_station
+	lineageTag: 81f7bfcc-4194-2394-9e39-f4d531b881ee
+
+	column station
+		dataType: string
+		lineageTag: d58c8c0f-a20d-4fae-90bf-3ff99c47edb5
+		summarizeBy: none
+		sourceColumn: station
+
+		annotation SummarizationSetBy = User
+
+	column metadata_id
+		dataType: string
+		isHidden
+		lineageTag: c0a31229-7d5d-5e88-a1db-a0f8bc2d37e5
+		summarizeBy: none
+		sourceColumn: metadata_id
+
+		annotation SummarizationSetBy = User
+
+	column has_optimizer
+		dataType: boolean
+		lineageTag: aeb1becf-0da2-6440-ca2e-3650aab575cc
+		summarizeBy: none
+		sourceColumn: has_optimizer
+
+		annotation SummarizationSetBy = User
+
+	column is_flexible
+		dataType: boolean
+		lineageTag: f1252631-d4eb-6482-661d-f5f340d3782e
+		summarizeBy: none
+		sourceColumn: is_flexible
+
+		annotation SummarizationSetBy = User
+
+	column capacity_kw
+		dataType: double
+		formatString: 0.00
+		lineageTag: e45c649a-3e8f-a172-9e40-41ac1a9fad91
+		summarizeBy: none
+		sourceColumn: capacity_kw
+
+		annotation SummarizationSetBy = User
+
+	column connection_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a9bd84b2-7845-cbd2-b59d-18968133c0f5
+		summarizeBy: none
+		sourceColumn: connection_date
+
+		variation Variation
+			isDefault
+			relationship: 912d0879-b0db-48c4-a02a-431809fcdc02
+			defaultHierarchy: LocalDateTable_39641ab3-ba8a-4e74-9f59-d980ee1cbde4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column step_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 1df309c1-99dd-5029-2626-930bb1fa8b74
+		summarizeBy: none
+		sourceColumn: step_min
+
+		annotation SummarizationSetBy = User
+
+	column rows_per_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 64fe3d94-e87f-9bce-cf3c-cfb7dd87f901
+		summarizeBy: none
+		sourceColumn: rows_per_day
+
+		annotation SummarizationSetBy = User
+
+	column location
+		dataType: string
+		isHidden
+		lineageTag: 66394195-1ca3-d6b4-f6a0-098df9882cc0
+		summarizeBy: none
+		sourceColumn: location
+
+		annotation SummarizationSetBy = User
+
+	column contractor
+		dataType: string
+		isHidden
+		lineageTag: 0145bbfa-31c0-2641-4322-02f5fbef7ed4
+		summarizeBy: none
+		sourceColumn: contractor
+
+		annotation SummarizationSetBy = User
+
+	column lat
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: b2315ffa-846e-435a-ee7d-6afa8e820cfc
+		summarizeBy: none
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = User
+
+	column lon
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 5cb5058c-f850-b18a-c23c-506239ba6b27
+		summarizeBy: none
+		sourceColumn: lon
+
+		annotation SummarizationSetBy = User
+
+	column note
+		dataType: string
+		lineageTag: cefb75d4-6c20-8a69-b5ce-8c1f1d43161e
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = User
+
+	column station_group
+		dataType: string
+		lineageTag: 50755d0f-cafc-cb67-1707-d36ccbadc2c1
+		summarizeBy: none
+		sourceColumn: station_group
+
+		annotation SummarizationSetBy = User
+
+	partition dim_station = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_station.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"station", "metadata_id", "location", "contractor", "note", "station_group"}),
+				    Types = Table.TransformColumnTypes(Nulls, {{"station", type text}, {"metadata_id", type text}, {"has_optimizer", type logical}, {"is_flexible", type logical}, {"capacity_kw", type number}, {"connection_date", type date}, {"step_min", Int64.Type}, {"rows_per_day", Int64.Type}, {"location", type text}, {"contractor", type text}, {"lat", type number}, {"lon", type number}, {"note", type text}, {"station_group", type text}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

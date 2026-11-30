@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "a0ea6912bc15355703f5",
+  "position": {
+    "x": 434,
+    "y": 128,
+    "z": 4000,
+    "width": 195,
+    "height": 90,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "weather_daily"
+                    }
+                  },
+                  "Property": "Rain (mm)"
+                }
+              },
+              "queryRef": "weather_daily.Rain (mm)",
+              "nativeQueryRef": "Rain (mm)",
+              "displayName": "Rain (mm)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

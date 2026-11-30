@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "83cd284837c75b88dc40",
+  "position": {
+    "x": 227,
+    "y": 128,
+    "z": 3000,
+    "width": 195,
+    "height": 90,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "weather_daily"
+                    }
+                  },
+                  "Property": "Avg Temperature"
+                }
+              },
+              "queryRef": "weather_daily.Avg Temperature",
+              "nativeQueryRef": "Avg Temperature",
+              "displayName": "Avg temperature (°C)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

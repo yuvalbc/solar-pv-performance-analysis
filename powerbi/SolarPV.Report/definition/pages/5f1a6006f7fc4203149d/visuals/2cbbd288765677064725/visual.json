@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "2cbbd288765677064725",
+  "position": {
+    "x": 602,
+    "y": 128,
+    "z": 6000,
+    "width": 182,
+    "height": 90,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_daily"
+                    }
+                  },
+                  "Property": "No Data Days"
+                }
+              },
+              "queryRef": "fact_daily.No Data Days",
+              "nativeQueryRef": "No Data Days",
+              "displayName": "No-data days"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

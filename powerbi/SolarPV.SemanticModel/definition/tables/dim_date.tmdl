@@ -1,0 +1,95 @@
+table dim_date
+	lineageTag: a1b05e32-e1be-4002-3872-b057bfde3400
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: be7d1d60-5359-5e42-705a-397480cf311d
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 5b1dffdc-ebe1-41ce-9000-59b5221bb236
+			defaultHierarchy: LocalDateTable_6ca7d8b7-b0b4-4e4e-a2dc-3dcc805b17c3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 679329c3-d4da-2be9-9c91-ca316d7df332
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ed0dcef-4bbe-7e99-2c4c-86a84344dee1
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = User
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c4a099e-ca17-5dd3-0111-1875f746bd09
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column month_name
+		dataType: string
+		lineageTag: b13910ef-9dfb-1621-097d-db77749ade68
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column year_month
+		dataType: string
+		lineageTag: 7f346579-99b3-52b5-064f-89c79beef4fd
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = User
+
+	column season
+		dataType: string
+		lineageTag: a975dd6b-22f4-9ca6-389b-0117340f70d5
+		summarizeBy: none
+		sourceColumn: season
+		sortByColumn: season_order
+
+		annotation SummarizationSetBy = User
+
+	column season_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 97616d78-46ad-6a7e-d047-86eef4441751
+		summarizeBy: none
+		sourceColumn: season_order
+
+		annotation SummarizationSetBy = User
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"month_name", "year_month", "season"}),
+				    Types = Table.TransformColumnTypes(Nulls, {{"date", type date}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"month", Int64.Type}, {"month_name", type text}, {"year_month", type text}, {"season", type text}, {"season_order", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

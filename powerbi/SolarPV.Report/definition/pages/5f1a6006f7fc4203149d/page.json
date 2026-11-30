@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "5f1a6006f7fc4203149d",
+  "displayName": "Availability & losses",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}
